@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Activos</h2>
+
+  <form action="{{ url_for('agregar_activo') }}" method="post" class="form-inline card">
+    <input name="nombre" placeholder="Nombre del activo" required>
+    <input name="ubicacion" placeholder="Ubicación" >
+    <button type="submit">Agregar activo</button>
+  </form>
+
+  <table class="table">
+    <thead><tr><th>ID</th><th>Nombre</th><th>Ubicación</th><th>Estado</th><th>Creado</th></tr></thead>
+    <tbody>
+      {% for a in activos %}
+      <tr>
+        <td>{{ a.id }}</td>
+        <td>{{ a.nombre }}</td>
+        <td>{{ a.ubicacion }}</td>
+        <td>{{ a.estado }}</td>
+        <td>{{ a.creado_en.strftime('%Y-%m-%d') if a.creado_en else '' }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

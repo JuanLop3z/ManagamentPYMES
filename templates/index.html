@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Dashboard</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>Activos</h3>
+      <p class="big">{{ total }}</p>
+    </div>
+    <div class="card">
+      <h3>Órdenes abiertas</h3>
+      <p class="big">{{ abiertas }}</p>
+    </div>
+    <div class="card">
+      <h3>Órdenes cerradas</h3>
+      <p class="big">{{ cerradas }}</p>
+    </div>
+  </div>
+  <p>Usa el menú para navegar entre módulos. Toma capturas para incluir en tu PDF de entrega.</p>
+{% endblock %}

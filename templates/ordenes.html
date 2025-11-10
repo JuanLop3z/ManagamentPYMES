@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Órdenes de Trabajo</h2>
+
+  <form action="{{ url_for('crear_orden') }}" method="post" class="form-inline card">
+    <input name="descripcion" placeholder="Descripción de la orden" required>
+    <button type="submit">Crear orden</button>
+  </form>
+
+  <table class="table">
+    <thead><tr><th>ID</th><th>Descripción</th><th>Estado</th><th>Creado</th><th>Acción</th></tr></thead>
+    <tbody>
+      {% for o in ordenes %}
+      <tr>
+        <td>{{ o.id }}</td>
+        <td>{{ o.descripcion }}</td>
+        <td>{{ o.estado }}</td>
+        <td>{{ o.creado_en.strftime('%Y-%m-%d') if o.creado_en else '' }}</td>
+        <td>
+          {% if o.estado == "Abierta" %}
+            <a href="{{ url_for('cerrar_orden', orden_id=o.id) }}">Cerrar</a>
+          {% else %}
+            -
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}
